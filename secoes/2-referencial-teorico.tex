@@ -584,28 +584,14 @@ tanto suas possibilidades quanto suas limitações.
 
 \section{Busca em Largura e Verificação de Completabilidade}
 
-A busca em largura, conhecida pela sigla BFS
-(\textit{Breadth-First Search}), é um algoritmo de
-exploração de grafos que visita os vértices em níveis
-sucessivos a partir de um vértice inicial. Seu
-funcionamento utiliza uma estrutura de dados do tipo
-fila, permitindo explorar os vértices alcançáveis
-de maneira progressiva \cite{Cormen2022}.
+A busca em largura, conhecida pela sigla BFS (\textit{Breadth-First Search}), é um algoritmo de exploração de grafos que visita os vértices em níveis sucessivos a partir de um vértice inicial. Seu funcionamento utiliza uma estrutura de dados do tipo fila, seguindo o princípio FIFO (First In, First Out), no qual os primeiros elementos inseridos são os primeiros a serem removidos. Dessa forma, os vértices são explorados em ordem crescente de distância em relação ao vértice inicial \cite{Cormen2022}.
 
-No contexto dos jogos de plataforma 2D, essa técnica
-pode ser empregada na verificação de completabilidade
-das fases. Os vértices representam os possíveis estados
-do personagem, enquanto as arestas correspondem às
-transições resultantes das ações de movimentação e
-salto, considerando as regras e a física do jogo.
+Durante a execução do algoritmo, os vértices descobertos são registrados para evitar visitas repetidas. Em grafos representados por listas de adjacência, a BFS apresenta complexidade temporal O(V + E) e complexidade espacial auxiliar O(V), em que V representa a quantidade de vértices e E a quantidade de arestas. Em grafos não ponderados, o algoritmo permite identificar caminhos com o menor número de arestas entre o vértice inicial e os demais vértices alcançáveis \cite{Cormen2022}.
 
-Entretanto, a exploração do espaço de estados pode
-apresentar elevado custo computacional. A utilização
-de discretizações e limites de busca pode reduzir
-esse custo, mas também restringir a identificação
-de soluções existentes. Dessa forma, a ausência de
-uma solução encontrada não implica necessariamente
-que a fase seja impossível de completar.
+No contexto dos jogos de plataforma 2D, essa técnica pode ser empregada na verificação de completabilidade das fases por meio da representação do problema como um espaço de estados. Nesse modelo, os vértices correspondem aos possíveis estados do personagem, incluindo sua posição, velocidade e condições de movimentação, enquanto as arestas representam as transições resultantes da aplicação de ações, considerando as regras de física e colisão do jogo.
+
+Entretanto, a exploração do espaço de estados pode apresentar elevado custo computacional, especialmente em ambientes nos quais a movimentação envolve variáveis contínuas. A utilização de discretizações, intervalos de aplicação das ações e limites de busca permite restringir esse custo, mas pode comprometer a identificação de soluções existentes. Dessa forma, a ausência de uma solução encontrada não implica necessariamente que a fase seja impossível de completar.
+
 
 \section{Trabalhos Relacionados}
 \label{sec:trabalhos-relacionados}
